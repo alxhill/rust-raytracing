@@ -20,7 +20,6 @@ impl Point3D {
     pub fn new(x: Double, y: Double, z: Double) -> Point3D {
         Point3D { x, y, z }
     }
-
 }
 
 impl Sub for Point3D {

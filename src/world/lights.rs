@@ -6,7 +6,7 @@ pub struct Light {
     color: RGBColor,
     location: Point3D,
     pub casts_shadows: bool,
-    ls: Double // may become a material in future
+    ls: Double, // may become a material in future
 }
 
 impl Light {
@@ -15,7 +15,7 @@ impl Light {
             color: RGBColor::WHITE,
             location: point,
             casts_shadows: true,
-            ls
+            ls,
         }
     }
 
@@ -33,7 +33,7 @@ impl Light {
             // todo: use a separate shadow hit function to skip material calculations
             if let Some(shadow_hit) = object.hit(&shadow_ray) {
                 if shadow_hit.t < dist {
-                    return true
+                    return true;
                 }
             }
         }

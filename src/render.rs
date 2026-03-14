@@ -43,6 +43,6 @@ pub fn render_serial<R: Renderable, T: RenderTarget>(
     img: &mut T,
 ) {
     view_plane.pixel_array().iter().for_each(|xy| {
-        img.set_pixel(&xy, &renderer.render_pixel(&xy));
+        img.set_pixel(xy, &renderer.render_pixel(xy));
     });
 }

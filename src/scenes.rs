@@ -11,7 +11,7 @@ impl Scene {
         let grey_mat = Arc::new(Phong::new(0.5, 0.5, 0.0, 1.0, RGBColor::GREY));
         let green_mat = Arc::new(Phong::reflective(0.2, 0.4, 0.0, 0.8, 1.0, RGBColor::GREEN));
         let reflective_mat = Arc::new(Phong::reflective(0.0, 0.0, 0.0, 1.2, 4.0, RGBColor::WHITE));
-        let normal_mat = Arc::new(Normal::default());
+        let normal_mat = Arc::new(Normal);
 
         scene.add_object(Object::sphere(
             Sphere::new(Point3D::zero(), 30.0),
@@ -34,7 +34,10 @@ impl Scene {
             yellow_mat,
         ));
         scene.add_object(Object::aa_box(
-            AABox::new(Point3D::new(10.0, 10.0, 10.0), Point3D::new(50.0, 50.0, 50.0)),
+            AABox::new(
+                Point3D::new(10.0, 10.0, 10.0),
+                Point3D::new(50.0, 50.0, 50.0),
+            ),
             red_mat.clone(),
         ));
 

@@ -158,10 +158,14 @@ impl Hittable for AABox {
         }
 
         let hit_loc = ray.at(t_min);
-        let mut normal = Vector3D { x: 0.0, y: 0.0, z: 0.0 };
+        let mut normal = Vector3D {
+            x: 0.0,
+            y: 0.0,
+            z: 0.0,
+        };
         normal[face_axis] = if face_is_min { 1.0 } else { -1.0 };
 
-        let hit = Hit::new(t_min, hit_loc, ray.clone(), normal);
+        let hit = Hit::new(t_min, hit_loc, *ray, normal);
         Some(hit)
     }
 }
